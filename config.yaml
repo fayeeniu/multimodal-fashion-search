@@ -1,0 +1,40 @@
+model:
+  name: "openai/clip-vit-base-patch32"
+  embedding_dim: 512
+
+data:
+  source: "Marqo/fashion200k"
+  hf_split: "data" # HF dataset split name (was "train" in older dataset revisions)
+  hf_desc_column: "text" # HF column for product text (older revisions used "description")
+  hf_label_column: "category3" # mapped to internal "labels" for optional plots
+  train_split: 0.9
+  min_desc_words: 3
+  max_desc_chars: 512
+  min_image_px: 32
+  batch_size: 32
+  image_validation_sample: 2000
+  debug_subset: 0   # set to 0 or remove to use the full 200K dataset
+
+search:
+  top_k_values: [1, 5, 10]
+  rerank_candidate_pool: 50
+  rerank_alpha: 0.7
+  expansion_max_synonyms: 3
+  bm25_k1: 1.5
+  bm25_b: 0.75
+
+paths:
+  outputs_dir: "outputs"
+  faiss_index: "outputs/faiss.index"
+  embeddings: "outputs/train_embeddings.npy"
+  valid_idxs: "outputs/valid_idxs.npy"
+  split_idxs: "outputs/split_idxs.npz"
+  results: "outputs/results.json"
+  optuna_db: "outputs/optuna_study.db"
+  best_params: "outputs/best_params.json"
+
+eval:
+  n_eval_queries: 500
+  n_visual_samples: 5
+  n_error_samples: 10
+  figure_dpi: 100

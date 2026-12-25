@@ -1,0 +1,29 @@
+# Core ML
+torch>=2.2.0
+torchvision>=0.17.0
+transformers>=4.40.0
+datasets>=2.19.0
+faiss-cpu>=1.8.0
+
+# Search
+rank_bm25>=0.2.2
+nltk>=3.8.1
+
+# Data / utilities
+numpy>=1.26.0
+pandas>=2.2.0
+pillow>=10.3.0
+tqdm>=4.66.0
+
+# Config
+pyyaml>=6.0.1
+python-dotenv>=1.0.0
+
+# Visualisation and notebook runtime
+matplotlib>=3.9.0
+ipykernel>=6.29.0
+
+# Hyperparameter optimisation
+optuna>=3.6.0
+plotly>=5.22.0
+kaleido>=0.2.1
