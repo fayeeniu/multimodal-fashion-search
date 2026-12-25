@@ -1,0 +1,43 @@
+{
+  "catalogue_self_retrieval_recall_at_k": {
+    "tfidf": {
+      "recall@1": 0.944,
+      "recall@5": 0.978,
+      "recall@10": 0.98
+    },
+    "bm25": {
+      "recall@1": 0.942,
+      "recall@5": 0.968,
+      "recall@10": 0.978
+    },
+    "clip": {
+      "recall@1": 0.02,
+      "recall@5": 0.058,
+      "recall@10": 0.082
+    },
+    "clip+bm25_rerank": {
+      "recall@1": 0.038,
+      "recall@5": 0.096,
+      "recall@10": 0.134
+    },
+    "clip+wordnet_expansion": {
+      "recall@1": 0.014,
+      "recall@5": 0.044,
+      "recall@10": 0.064
+    }
+  },
+  "image_to_image_category_success_at_k": {
+    "clip": {
+      "success@1": 0.61,
+      "success@5": 0.83,
+      "success@10": 0.93
+    }
+  },
+  "mean_latency_ms": {
+    "tfidf": 28.99,
+    "clip": 21.3,
+    "bm25": 792.62,
+    "clip+bm25_rerank": 820.71
+  },
+  "notes": "500 catalogue-description queries; 100 held-out image queries; latency = mean over 50 queries on CPU. Values from the final run in notebooks/multimodal_fashion_search.ipynb."
+}
